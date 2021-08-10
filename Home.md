@@ -113,3 +113,8 @@ down(() => log('Detected: Enzo'));
 // Available super filters: [ sequence ];
 
 ```
+
+## Warnings
+
+- Assigning the same listener multiple times for a single key won't have any effect. Only one will be consider.
+- The listeners are executed in the order that they were set. 
