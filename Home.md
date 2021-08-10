@@ -114,7 +114,33 @@ down(() => log('Detected: Enzo'));
 
 ```
 
-## Warnings
+## Advices
 
-- Assigning the same listener multiple times for a single key won't have any effect. Only one will be consider.
+- Assigning the same listener multiple times for a single key won't have any effect. Only one will be considered.
 - The listeners are executed in the order that they were set. 
+- You can assign multiple listener, from different functions, to the same key.
+
+```
+const { on, once } = keyboard;
+
+once('t').
+down(() => log('Handler "once" T'))
+
+on('t').
+down(() => log('Handler "on" T'));
+```
+- But you can't assign a single listener, from different functions, to the same key,
+
+```
+
+
+on('t').
+down(doStuff);
+
+once('t').
+down(doStuff)
+
+function doStuff() {
+   console.log('Doing stuff');
+};
+``` 
